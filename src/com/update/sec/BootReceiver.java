@@ -1,4 +1,3 @@
-cat > ~/apkbuild/src/com/update/sec/BootReceiver.java << 'EOF'
 package com.update.sec;
 
 import android.content.BroadcastReceiver;
@@ -17,4 +16,3 @@ public class BootReceiver extends BroadcastReceiver {
         }
     }
 }
-EOF
