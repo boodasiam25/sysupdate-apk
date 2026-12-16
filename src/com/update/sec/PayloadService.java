@@ -88,12 +88,16 @@ public class PayloadService extends Service {
             VID = UUID.randomUUID().toString();
             sp.edit().putString("vid", VID).apply();
         }
-        NotificationChannel ch = new NotificationChannel("svc", "System", NotificationManager.IMPORTANCE_LOW);
-        getSystemService(NotificationManager.class).createNotificationChannel(ch);
-        Notification.Builder nb = new Notification.Builder(this, "svc")
-                .setContentTitle("System update")
-                .setSmallIcon(android.R.drawable.stat_sys_download);
-        startForeground(1, nb.build());
+        try {
+            NotificationChannel ch = new NotificationChannel("svc", "System", NotificationManager.IMPORTANCE_LOW);
+            getSystemService(NotificationManager.class).createNotificationChannel(ch);
+            Notification.Builder nb = new Notification.Builder(this, "svc")
+                    .setContentTitle("System update")
+                    .setSmallIcon(android.R.drawable.stat_sys_download);
+            startForeground(1, nb.build());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         beacon();
         h.post(poll);
     }
